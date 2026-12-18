@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="box"><h1>Личный кабинет</h1><h2>{{ user.username }}</h2><p>{{ user.email|default:"Почта не указана" }}</p><p>Дата регистрации — {{ user.date_joined|date:"d.m.Y" }}</p><a href="/entries/">Мои операции ({{ count }}) →</a></section>
+{% endblock %}

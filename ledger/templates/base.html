@@ -1,0 +1,25 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minta · Планировщик бюджета</title>
+<script>
+function theme(value){
+ document.documentElement.dataset.theme=value;
+ try{localStorage.setItem('minta-theme',value)}catch{}
+}
+let mode=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+try{mode=localStorage.getItem('minta-theme')||mode}catch{}
+theme(mode);
+</script>
+<link rel="stylesheet" href="{% static 'style.css' %}?v=3"></head>
+<body class="{% if user.is_authenticated %}member{% endif %}">
+<nav><a class="brand" href="/"><i></i>Minta</a>
+{% if user.is_authenticated %}
+<a class="btn" href="/new/">＋ Новая запись</a>
+<a {% if request.path == '/' %}aria-current="page"{% endif %} href="/">◫　План месяца</a>
+<a {% if '/entries/' in request.path %}aria-current="page"{% endif %} href="/entries/">≡　Журнал</a>
+<a {% if request.path == '/stats/' %}aria-current="page"{% endif %} href="/stats/">◔　Отчёты</a>
+{% if user.is_staff %}<a href="/admin/">⚙　Управление</a>{% endif %}
+<a class="account" href="/profile/">@{{ user.username }}</a>
+{% else %}<a href="/login/">Войти</a><a class="btn" href="/register/">Регистрация</a>{% endif %}
+<button class="switch" onclick="theme(document.documentElement.dataset.theme==='dark'?'light':'dark')"><span>☾　Тёмная тема</span><span>☀　Светлая тема</span></button>
+{% if user.is_authenticated %}<form method="post" action="/logout/">{% csrf_token %}<button class="plain">Выйти</button></form>{% endif %}
+</nav><main>{% block content %}{% endblock %}</main></body></html>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="line"><h1>План месяца</h1><div class="period"><a aria-label="Предыдущий месяц" href="?month={{ prev|date:'Y-m' }}">←</a> {{ month|date:"F Y" }} <a aria-label="Следующий месяц" href="?month={{ next|date:'Y-m' }}">→</a></div></div>
+{% include 'cards.html' %}
+<div class="grid">
+<section><h2>Расходы по категориям</h2>
+{% for p in plans %}
+<div class="limit"><div class="line"><strong>{{ p.name }}</strong><span>{{ p.spent|floatformat:"-2g" }} ₸ / {% if p.cap %}{{ p.cap|floatformat:"-2g" }} ₸{% else %}без лимита{% endif %}</span></div>
+{% if p.cap %}<progress max="100" value="{{ p.pct }}" aria-label="{{ p.name }}" {% if p.over %}class="over"{% endif %}></progress>
+{% if p.over %}<small class="out">Превышение на {{ p.over|floatformat:"-2g" }} ₸</small>{% endif %}{% endif %}</div>
+{% empty %}<p>Задайте первый лимит. Здесь будет видно, сколько уже потрачено.</p>{% endfor %}</section>
+<form method="post" class="panel">{% csrf_token %}<h2>Лимит на {{ month|date:"F"|lower }}</h2>{{ form.as_p }}<button>Сохранить лимит</button><p>Новая сумма заменит прежнюю. Введите 0, чтобы снять лимит.</p></form></div>
+<div class="line"><h2>Последние записи</h2><a href="/entries/?since={{ month|date:'Y-m-d' }}&until={{ last|date:'Y-m-d' }}">Журнал за месяц →</a></div>
+{% include 'rows.html' %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Аналитика</h1>{% include 'filters.html' with stats_page=True %}{% include 'cards.html' %}<p>Операций — {{ count }} · Средний расход — {{ average|floatformat:"-2g" }} ₸ · Максимальный расход — {{ largest|floatformat:"-2g" }} ₸</p>
+<h2>По категориям</h2><section>{% for group in groups %}<div class="row"><strong>{{ group.category__name }}</strong><span>{% if group.kind == 'in' %}Доход{% else %}Расход{% endif %}</span><span>{{ group.number }} шт.</span><strong class="{{ group.kind }}">{{ group.total|floatformat:"-2g" }} ₸</strong></div>{% empty %}Операций не найдено{% endfor %}</section>
+{% endblock %}

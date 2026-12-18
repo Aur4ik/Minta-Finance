@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="intro"><div><small>ПЛАНИРОВЩИК БЮДЖЕТА　 /　 KZT</small>
+<h1>Планы на месяц.<br><em>Деньги на них.</em></h1>
+<p>Установите лимиты на покупки, транспорт и отдых. Minta покажет, сколько вы уже потратили и где вышли за рамки бюджета.</p>
+<a class="btn" href="/register/">Составить план　↗</a></div>
+<section class="sample"><small>ПРИМЕР ПЛАНА　 /　 ИЮНЬ</small><h2>Расходы за месяц</h2><div class="ring"><strong>64%<small>от бюджета</small></strong></div>
+<div class="line">Продукты <b>48 000 ₸</b></div><progress value="48" max="70"></progress>
+<div class="line">Транспорт <b>16 000 ₸</b></div><progress value="16" max="30"></progress>
+<p>Осталось 36 000 ₸ из 100 000 ₸</p></section></div>
+{% endblock %}

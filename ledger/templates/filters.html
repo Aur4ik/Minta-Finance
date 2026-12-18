@@ -1,0 +1,1 @@
+<form class="filters" method="get">{{ form.non_field_errors }}{% for field in form %}{% if field.name != 'sort' or not stats_page %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endif %}{% endfor %}<button>Применить</button><a href="{{ request.path }}">Сбросить</a></form>

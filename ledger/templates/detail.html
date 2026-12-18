@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="box"><a href="/entries/">← Операции</a><h1>{{ object.title }}</h1><h2 class="{{ object.kind }}">{{ object.get_kind_display }} · {{ object.amount|floatformat:"-2g" }} ₸</h2><p>{{ object.category }} · {{ object.date }}</p><a class="btn" href="{% url 'edit' object.pk %}">Изменить</a> &nbsp; <a class="out" href="{% url 'delete' object.pk %}">Удалить</a></section>
+{% endblock %}
